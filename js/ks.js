@@ -69,8 +69,11 @@ if(lp){var im=lp.querySelector('img'),ps=$('[data-foco]'),at=0,man=0,v=0;
   ps.forEach(function(p,k){p.onclick=function(){man=1;foco(k)}});foco(0);
   new IntersectionObserver(function(e){v=e[0].isIntersecting},{threshold:.4}).observe(lp);
   if(!calmo)setInterval(function(){if(v&&!man)foco((at+1)%ps.length)},4200)}
-/* botão flutuante só depois da abertura e antes do final */
-var z=D.querySelector('.zap');if(z){var he=D.querySelector('.hero'),fi=D.querySelector('.fim'),vh=1,vf=0;new IntersectionObserver(function(es){es.forEach(function(e){e.target==he?vh=e.isIntersecting:vf=e.isIntersecting});z.classList.toggle('v',!vh&&!vf)}).observe(he);new IntersectionObserver(function(e){vf=e[0].isIntersecting;z.classList.toggle('v',!vh&&!vf)}).observe(fi)}
+/* botões redondos: WhatsApp depois da abertura e até o fim; voltar ao topo no trecho final */
+var z=D.querySelector('.zap'),up=D.querySelector('.topo-b'),ini=D.querySelector('.hero,.bts');
+if(z&&up&&ini){var flu=function(){var y=scrollY,fim=D.documentElement.scrollHeight-innerHeight;z.classList.toggle('v',ini.getBoundingClientRect().bottom<80||y>fim-4);up.classList.toggle('v',y>200&&y>fim-innerHeight*.9)};
+  addEventListener('scroll',flu,{passive:true});addEventListener('resize',flu);flu();
+  up.onclick=function(){scrollTo({top:0,behavior:calmo?'auto':'smooth'})}}
 /* setas da galeria de rostos */
 var gl=D.getElementById('rostos');if(gl)$('[data-ir]').forEach(function(b){b.onclick=function(){gl.scrollBy({left:gl.clientWidth*.7*b.dataset.ir,behavior:'smooth'})}});
 })();
