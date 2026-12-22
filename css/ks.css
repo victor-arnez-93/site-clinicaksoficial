@@ -39,4 +39,14 @@ img,video,canvas,svg{display:block}img{max-width:100%}
 /* entrada: só esconde quando o JS está ativo */
 .js .s{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.js .s.on{opacity:1;transform:none}
 .estr{display:inline-flex;gap:3px;color:#b9772f}.estr .i{width:1.05em;height:1.05em}.esc .estr{color:#f3c98b}
+/* textos corridos: justificados, com hifens do português já inseridos no HTML */
+.just{text-align:justify;text-justify:inter-word;hyphens:manual;-webkit-hyphens:manual;text-wrap:wrap}
+/* botões redondos: WhatsApp e voltar ao topo */
+.flut{position:fixed;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;gap:10px}
+.flut>*{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.55rem;transition:opacity .3s,transform .3s,visibility .3s}
+.zap{background:linear-gradient(120deg,#6d2a37,#a34a58);color:#fff;box-shadow:0 14px 28px -10px #3a1820cc,inset 0 0 0 1px #ffffff40}
+.flut .topo-b{background:#fbeee9;color:var(--rosa2);font-size:1.15rem;box-shadow:0 14px 28px -10px #3a1820cc,inset 0 0 0 1px #8c3a4833}
+.flut>*:hover{transform:translateY(-3px)}
+.js .flut>*:not(.v){opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}
+@media(max-width:640px){.flut{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:8px}.flut>*{width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .s{opacity:1;transform:none}.ass .m path{stroke-dashoffset:0}}
